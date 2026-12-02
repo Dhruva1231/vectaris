@@ -5,141 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Vectaris Solutions — AI advisory and engineering</title>
+<meta name="description" content="Vectaris Solutions: principal-led AI advisory, custom AI engineering, and IT staffing for enterprise and mid-market teams.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Cpolyline points=%2728,30 50,74 72,30%27 fill=%27none%27 stroke=%27%23eef3ef%27 stroke-width=%279%27/%3E%3Ccircle cx=%2783.7%27 cy=%2741%27 r=%274.5%27 fill=%27%232dd4bf%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-  :root {
-    --bg: #05070a;
-    --panel: #0b0f14;
-    --line: rgba(230, 240, 235, .10);
-    --text: #eef3ef;
-    --muted: rgba(238, 243, 239, .62);
-    --dim: rgba(238, 243, 239, .40);
-    --signal: #2dd4bf;
-    --signal-ink: #0a0d06;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --sans: "Space Grotesk", system-ui, -apple-system, Segoe UI, sans-serif;
-    --ease: cubic-bezier(.2,.7,.2,1);
-  }
-  * { box-sizing: border-box; }
-  html { background: var(--bg); }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font-family: var(--sans); line-height: 1.55; -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  a { color: inherit; }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-  .label { font: 400 13px/1.4 var(--mono); color: var(--dim); }
-  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--signal); margin-right: 10px; vertical-align: middle; }
-  .soft { color: var(--muted); }
-
-  /* Nav */
-  .nav { position: sticky; top: 0; z-index: 20; background: rgba(5,7,10,.9); border-bottom: 1px solid var(--line); }
-  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .brand { font: 600 16px var(--sans); letter-spacing: .02em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
-  .logo { width: 36px; height: 36px; flex: none; display: block; }
-  .wordmark { display: flex; flex-direction: column; line-height: 1; }
-  .wordmark b { font: 700 16px var(--sans); letter-spacing: .14em; }
-  .wordmark small { font: 400 9px var(--mono); letter-spacing: .34em; color: var(--dim); margin-top: 5px; }
-  .nav ul { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
-  .nav ul a { text-decoration: none; color: var(--muted); transition: color .2s var(--ease); }
-  .nav ul a:hover { color: var(--text); }
-  .status { font: 400 13px var(--mono); color: var(--muted); display: flex; align-items: center; }
-
-  /* Buttons */
-  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; border-radius: 8px; font: 500 15px var(--sans); text-decoration: none; border: 1px solid var(--line); color: var(--text); transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease); }
-  .btn.primary { background: var(--signal); color: var(--signal-ink); border-color: var(--signal); font-weight: 600; }
-  .btn.primary:hover { background: #7fe9da; }
-  .btn.ghost:hover { border-color: rgba(238,243,239,.35); }
-  .btn .arr { transition: transform .2s var(--ease); }
-  .btn:hover .arr { transform: translateX(3px); }
-
-  /* Hero */
-  .hero { position: relative; padding: 72px 0 96px; min-height: min(86vh, 760px); display: flex; align-items: center; overflow: hidden; }
-  .hero .grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; position: relative; z-index: 2; }
-  .hero h1 { font: 600 clamp(44px, 5.6vw, 74px)/0.98 var(--sans); letter-spacing: -.035em; margin: 28px 0 28px; }
-  .hero h1 .soft { color: var(--muted); }
-  .hero h1 .signal-dot { color: var(--signal); }
-  .hero .lede { font-size: 19px; color: var(--muted); max-width: 46ch; margin: 0 0 40px; }
-  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-  .hero .fig { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: min(620px, 56vw); aspect-ratio: 1; z-index: 1; }
-  #net { width: 100%; height: 100%; display: block; }
-
-  /* Strip: static, no loop */
-  .strip { border-block: 1px solid var(--line); background: var(--panel); }
-  .strip .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 32px; padding-block: 18px; font: 400 14px var(--mono); color: var(--muted); }
-
-  section { padding: 120px 0; }
-  .sec-head { border-bottom: 1px solid var(--line); padding-bottom: 28px; margin-bottom: 56px; }
-  h2 { font: 600 clamp(34px, 4.4vw, 58px)/1.02 var(--sans); letter-spacing: -.03em; margin: 14px 0 0; max-width: 18ch; }
-
-  /* Problem */
-  .problem .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-  .problem .big { font-size: 26px; line-height: 1.4; margin: 0; }
-  .problem .small { color: var(--muted); font-size: 17px; margin: 0 0 16px; }
-  .problem .q { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .problem .q li { padding: 18px 0; border-bottom: 1px solid var(--line); display: flex; gap: 16px; font-size: 17px; }
-  .problem .q li span { font: 400 13px var(--mono); color: var(--signal); padding-top: 3px; }
-
-  /* Services */
-  .services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .svc { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 32px; min-height: 260px; display: flex; flex-direction: column; transition: border-color .25s var(--ease); overflow: hidden; }
-  .svc:hover { border-color: rgba(45,212,191,.45); }
-  .svc .idx { font: 400 14px var(--mono); color: var(--signal); }
-  .svc h3 { font: 600 34px var(--sans); letter-spacing: -.02em; margin: auto 0 12px; padding-top: 48px; }
-  .svc p { margin: 0; color: var(--muted); font-size: 16px; max-width: 42ch; }
-  .svc .bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--signal); width: 0; transition: width .6s var(--ease); }
-  .svc:hover .bar { width: 100%; }
-
-  /* Product */
-  .product { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-  .product .head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 16px 22px; border-bottom: 1px solid var(--line); font: 400 13px var(--mono); color: var(--muted); }
-  .product .body { display: grid; grid-template-columns: 1.1fr .9fr; }
-  .product .copy { padding: 48px; }
-  .product .copy h2 { font-size: clamp(30px, 3.4vw, 46px); }
-  .product .copy p { color: var(--muted); font-size: 17px; margin: 20px 0 32px; max-width: 46ch; }
-  .flow { padding: 28px; border-left: 1px solid var(--line); background: #070a0d; font: 400 14px/1.6 var(--mono); color: var(--muted); }
-  .flow .row { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .flow .row:last-of-type { border-bottom: 0; }
-  .flow .state { color: var(--dim); }
-  .flow .state.on { color: var(--signal); }
-  .flow .note { margin-top: 18px; color: var(--dim); font-size: 13px; }
-
-  /* Why */
-  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-  .why div { background: var(--bg); padding: 36px 30px; }
-  .why h3 { font: 600 22px var(--sans); letter-spacing: -.01em; margin: 0 0 10px; }
-  .why p { margin: 0; color: var(--muted); font-size: 15px; }
-
-  /* Close */
-  .close { border-top: 1px solid var(--line); }
-  .close .wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: end; }
-  .close p { color: var(--muted); font-size: 18px; max-width: 44ch; margin: 22px 0 0; }
-  .close .stack { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-
-  footer { border-top: 1px solid var(--line); padding: 28px 0; }
-  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-
-  /* Entrance */
-  .rise { opacity: 0; transform: translateY(14px); animation: rise .9s var(--ease) forwards; }
-  .rise.d1 { animation-delay: .08s; } .rise.d2 { animation-delay: .18s; } .rise.d3 { animation-delay: .3s; }
-  @keyframes rise { to { opacity: 1; transform: none; } }
-
-  @media (max-width: 960px) {
-    .hero .grid, .problem .cols, .product .body, .close .wrap { grid-template-columns: 1fr; }
-    .hero .fig { position: relative; top: auto; right: auto; transform: none; width: 100%; max-width: 480px; margin: 0 auto; }
-    .hero { min-height: 0; padding-top: 48px; }
-    .flow { border-left: 0; border-top: 1px solid var(--line); }
-    .why { grid-template-columns: 1fr; }
-    .services { grid-template-columns: 1fr; }
-    .nav ul, .status { display: none; }
-  }
-  @media (max-width: 600px) {
-    section { padding: 80px 0; }
-    .product .copy { padding: 28px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .rise { animation: none; opacity: 1; transform: none; }
-  }
   :root {
     --bg: #05070a;
     --panel: #0b0f14;
@@ -265,7 +135,7 @@
   @media (max-width: 960px) {
     .hero .grid, .problem .cols, .product .body, .close .wrap { grid-template-columns: 1fr; }
     .hero .fig { position: relative; top: auto; right: auto; transform: none; width: 100%; max-width: 480px; margin: 0 auto; }
-    .hero { min-height: 0; padding-top: 48px; }
+    .hero { min-height: 0; padding-top: 48px; flex-direction: column; align-items: stretch; }
     .flow { border-left: 0; border-top: 1px solid var(--line); }
     .why { grid-template-columns: 1fr; }
     .services { grid-template-columns: 1fr; }
@@ -320,9 +190,14 @@
     .steps { grid-template-columns: 1fr 1fr; }
     .step:nth-child(2) { border-right: 0; }
     .step:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-    .nav ul { display: none; }
+    .nav ul, .status { display: none; }
   }
   @media (max-width: 600px) {
+    .nav .wrap { height: auto; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 14px; padding-bottom: 12px; }
+    .nav ul { display: flex; gap: 18px; font-size: 13px; flex-wrap: wrap; }
+    .nav li.sub { position: static; }
+    .nav ul.menu { position: static; display: none; background: none; border: 0; padding: 4px 0 0 0; min-width: 0; }
+    .nav li.sub.open ul.menu, .nav li.sub:focus-within ul.menu { display: flex; }
     .steps { grid-template-columns: 1fr; }
     .step { border-right: 0; border-bottom: 1px solid var(--line); }
     .step:last-child { border-bottom: 0; }
@@ -589,7 +464,6 @@
 <footer>
   <div class="wrap">
     <span class="label">© Vectaris Solutions · From AI vision to business value</span>
-    <span class="label">Draft v5, not published</span>
   </div>
 </footer>
 
