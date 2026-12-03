@@ -96,6 +96,10 @@
   .svc p { margin: 0; color: var(--muted); font-size: 16px; max-width: 42ch; }
   .svc .bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--signal); width: 0; transition: width .6s var(--ease); }
   .svc:hover .bar { width: 100%; }
+  /* Same hover as the service cards: a teal line sweeps in along the bottom */
+  .why > div { position: relative; overflow: hidden; transition: background-color .25s var(--ease); }
+  .why > div::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--signal); transition: width .6s var(--ease); }
+  .why > div:hover::after { width: 100%; }
 
   /* Product */
   .product { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
