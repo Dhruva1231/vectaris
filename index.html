@@ -96,10 +96,11 @@
   .svc p { margin: 0; color: var(--muted); font-size: 16px; max-width: 42ch; }
   .svc .bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--signal); width: 0; transition: width .6s var(--ease); }
   .svc:hover .bar { width: 100%; }
-  /* Same hover as the service cards: a teal line sweeps in along the bottom */
-  .why > div { position: relative; overflow: hidden; transition: background-color .25s var(--ease); }
-  .why > div::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--signal); transition: width .6s var(--ease); }
-  .why > div:hover::after { width: 100%; }
+  /* Same hover as the service cards: a teal line sweeps in along the bottom; bordered cards also get a teal edge */
+  .why > div, .ask, .ind, .model, .step, .product { position: relative; overflow: hidden; transition: border-color .25s var(--ease), background-color .25s var(--ease); }
+  .why > div::after, .ask::after, .ind::after, .model::after, .step::after, .product::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--signal); transition: width .6s var(--ease); }
+  .why > div:hover::after, .ask:hover::after, .ind:hover::after, .model:hover::after, .step:hover::after, .product:hover::after { width: 100%; }
+  .ask:hover, .ind:hover, .model:hover, .product:hover { border-color: rgba(45,212,191,.45); }
 
   /* Product */
   .product { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
